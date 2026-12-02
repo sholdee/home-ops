@@ -49,26 +49,26 @@ url_api = "https://api.github.com/repos/sholdee/crd-schema-publisher/releases/as
 provenance = "github-attestations"
 
 [[tools.argocd]]
-version = "3.6.3"
+version = "3.6.4"
 backend = "aqua:argoproj/argo-cd"
 
 [tools.argocd."platforms.linux-arm64"]
-checksum = "sha256:04a7b681d6c5eec193159705c5556114f8cba98abada4c17c3991124065e1964"
+checksum = "sha256:805dc42b103d5cd5d065d7740d106c04a0bc1f29b14b3413236068a6107ee7fb"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.3/argocd-linux-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/788031600"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308660"
 
 [tools.argocd."platforms.linux-x64"]
-checksum = "sha256:3750cd7ed2a2ef05c640344b86f29aa99c9783e847c8f326c81e3900ad39412b"
+checksum = "sha256:918edd91b3e2d5444fc0c682336707cf3fd9eca73bb80a95b890a46494ebef7c"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.3/argocd-linux-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/788029476"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309226"
 
 [tools.argocd."platforms.macos-arm64"]
-checksum = "sha256:1b45f9805b54375d7b0d18fb646b64dca153b98527443716e07b0aced45ce623"
+checksum = "sha256:775f85e403a5081f1b78d4e46970d40e61a5566255aba201634a1ad86ce921e0"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.3/argocd-darwin-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/788029477"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-darwin-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308663"
 
 [[tools.bats]]
 version = "1.14.0"
