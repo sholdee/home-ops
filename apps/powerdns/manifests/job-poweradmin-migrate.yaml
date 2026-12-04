@@ -36,7 +36,7 @@ spec:
         - name: migrate
           # Same image as the Poweradmin Deployment: it ships psql, so the
           # client always matches the release whose migration is applied.
-          image: ghcr.io/poweradmin/poweradmin:4.5.1@sha256:337565bea675630848093a915377826c80bb92f84056845ea4a29cdcbb30573e
+          image: ghcr.io/poweradmin/poweradmin:4.5.1@sha256:40f84cd7af23c248e008c0c109d7a809040f267384ee333fbe97e7cf7a5cfc14
           command:
             - /bin/bash
             - /opt/poweradmin-migrations/migrate.sh
