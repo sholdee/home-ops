@@ -35,7 +35,7 @@ spec:
                     -XX:MaxDirectMemorySize=128m
                     -XX:MaxMetaspaceSize=128m
                     -XX:+ExitOnOutOfMemoryError
-              image: "docker.io/hivemq/hivemq4:4.57.0@sha256:3a9d5caa900383f338e5ba7e37222a4dc319633133ae5be79375cdd8c7da1101"
+              image: "docker.io/hivemq/hivemq4:4.58.0@sha256:e6067bccf74b5e86e6a45d763a87cf8e4076877b68ca7345b167c2f2b5d5cd0a"
               imagePullPolicy: IfNotPresent
               resources:
                 requests:
