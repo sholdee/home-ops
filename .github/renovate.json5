@@ -1,263 +1,390 @@
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["config:recommended", "docker:enableMajor", ":semanticCommits"],
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    'docker:enableMajor',
+    ':semanticCommits',
+  ],
   platformAutomerge: true,
-  dependencyDashboardTitle: "Dependency Dashboard :robot:",
+  dependencyDashboard: {
+    title: 'Dependency Dashboard :robot:',
+  },
   postUpgradeTasks: {
-    commands: ["mise lock --yes"],
-    fileFilters: ["mise.lock"],
-    executionMode: "branch",
+    commands: [
+      'mise lock --yes',
+    ],
+    fileFilters: [
+      'mise.lock',
+    ],
+    executionMode: 'branch',
     installTools: {
       mise: {},
       node: {},
       npm: {},
     },
   },
-  // Pin the mise that postUpgradeTasks installs to the SAME version CI pins in
-  // .github/actions/setup-mise/action.yml — the two mise.lock writers must not
-  // skew or the lockfile drift check fails on every renovate PR. The custom
-  // regex manager bumps both sites in one PR.
   constraints: {
-    // renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
-    mise: "v2026.12.5",
+    mise: 'v2026.12.5',
   },
   kubernetes: {
-    managerFilePatterns: ["/apps/.*\\.ya?ml$/", "/components/.*\\.ya?ml$/"],
+    managerFilePatterns: [
+      '/apps/.*\\.ya?ml$/',
+      '/components/.*\\.ya?ml$/',
+    ],
   },
   argocd: {
     managerFilePatterns: [
-      "/apps/argocd/manifests/apps\\.ya?ml$/",
-      "/apps/argocd/manifests/cilium-preflight\\.ya?ml$/",
+      '/apps/argocd/manifests/apps\\.ya?ml$/',
+      '/apps/argocd/manifests/cilium-preflight\\.ya?ml$/',
     ],
   },
   packageRules: [
     {
-      description: "Separate PRs for cilium-preflight",
-      matchFileNames: ["**/cilium-preflight.yaml"],
-      matchManagers: ["argocd"],
-      matchPackageNames: ["cilium"],
-      additionalBranchPrefix: "cilium-preflight-",
-      commitMessageSuffix: " [cilium-preflight]",
+      description: 'Separate PRs for cilium-preflight',
+      matchFileNames: [
+        '**/cilium-preflight.yaml',
+      ],
+      matchManagers: [
+        'argocd',
+      ],
+      matchPackageNames: [
+        'cilium',
+      ],
+      additionalBranchPrefix: 'cilium-preflight-',
+      commitMessageSuffix: ' [cilium-preflight]',
       automerge: true,
     },
     {
-      matchDatasources: ["docker"],
-      allowedVersions: "<8.1",
-      matchPackageNames: ["/mongodb-community-server/"],
+      matchDatasources: [
+        'docker',
+      ],
+      allowedVersions: '<8.1',
+      matchPackageNames: [
+        '/mongodb-community-server/',
+      ],
     },
     {
-      matchDatasources: ["docker"],
-      allowedVersions: "<2.46",
-      matchPackageNames: ["/portainer-ee/"],
+      matchDatasources: [
+        'docker',
+      ],
+      allowedVersions: '<2.46',
+      matchPackageNames: [
+        '/portainer-ee/',
+      ],
     },
     {
-      matchDatasources: ["docker"],
-      allowedVersions: "<19",
-      matchPackageNames: ["/postgresql/"],
+      matchDatasources: [
+        'docker',
+      ],
+      allowedVersions: '<19',
+      matchPackageNames: [
+        '/postgresql/',
+      ],
     },
     {
-      matchDatasources: ["docker"],
-      schedule: ["before 2am"],
-      minimumReleaseAge: "1 day",
-      matchPackageNames: ["/^renovate\/renovate$/"],
+      matchDatasources: [
+        'docker',
+      ],
+      schedule: [
+        'before 2am',
+      ],
+      minimumReleaseAge: '1 day',
+      matchPackageNames: [
+        '/^renovate/renovate$/',
+      ],
     },
     {
-      description: "Automerge all docker/helm minor/patch/digest updates",
-      matchUpdateTypes: ["minor", "patch", "digest"],
-      matchDatasources: ["docker", "helm"],
+      description: 'Automerge all docker/helm minor/patch/digest updates',
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+        'digest',
+      ],
+      matchDatasources: [
+        'docker',
+        'helm',
+      ],
       automerge: true,
     },
     {
-      description: "Use the custom manager for Prom++ tag and kube-prometheus-stack sha",
-      matchManagers: ["helm-values"],
-      matchFileNames: ["apps/monitoring/values.yaml"],
-      matchPackageNames: ["ghcr.io/deckhouse/prompp", "deckhouse/prompp"],
-      enabled: false,
-    },
-    // Automerge exclusions below must stay AFTER the blanket automerge rules above:
-    // later packageRules win, so an exclusion placed earlier is silently overridden
-    // (the cilium exclusion added in 2026-04 sat above the blanket rule and was
-    // overridden from day one, until relocated here in 2026-07).
-    {
-      description: "Separate PRs for cilium; never automerge the CNI app",
-      matchFileNames: ["**/apps.yaml"],
-      matchManagers: ["argocd"],
-      matchPackageNames: ["cilium"],
-      additionalBranchPrefix: "cilium-",
-      commitMessageSuffix: " [cilium]",
-      automerge: false,
-    },
-    {
-      description: "Exclude apps with Recreate strategy and no health probes from automerge",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["/home-assistant/", "/appdaemon/", "/goofball222\/unifi/"],
-      automerge: false,
-    },
-    {
-      description: "Exclude poweradmin from automerge - releases can require DB migrations; add the upstream pgsql update SQL to apps/powerdns/poweradmin-migrations/ in the same PR",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["/poweradmin/"],
-      automerge: false,
-    },
-    {
-      matchManagers: ["github-actions"],
-      matchDatasources: ["github-tags"],
-      matchUpdateTypes: ["minor", "patch", "digest"],
-      automerge: true,
-    },
-    {
-      description: "Automerge github-releases minor/patch updates (CRDs, manifests)",
-      matchDatasources: ["github-releases"],
-      matchUpdateTypes: ["minor", "patch"],
-      automerge: true,
-    },
-    {
-      description: "Hold Helm at v3.x until v4 compatibility is verified",
-      matchPackageNames: ["helm", "helm/helm", "aqua:helm/helm"],
-      allowedVersions: "<4",
-    },
-    {
-      description: "Keep 1Password CLI pinned until Renovate can resolve its mise backend cleanly",
-      matchManagers: ["mise"],
-      matchPackageNames: ["1password/cli", "op"],
+      description: 'Use the custom manager for Prom++ tag and kube-prometheus-stack sha',
+      matchManagers: [
+        'helm-values',
+      ],
+      matchFileNames: [
+        'apps/monitoring/values.yaml',
+      ],
+      matchPackageNames: [
+        'ghcr.io/deckhouse/prompp',
+        'deckhouse/prompp',
+      ],
       enabled: false,
     },
     {
-      description: "Wait for mise Python standalone artifacts",
-      matchManagers: ["mise"],
-      matchPackageNames: ["python"],
-      minimumReleaseAge: "3 days",
+      description: 'Separate PRs for cilium; never automerge the CNI app',
+      matchFileNames: [
+        '**/apps.yaml',
+      ],
+      matchManagers: [
+        'argocd',
+      ],
+      matchPackageNames: [
+        'cilium',
+      ],
+      additionalBranchPrefix: 'cilium-',
+      commitMessageSuffix: ' [cilium]',
+      automerge: false,
     },
     {
-      description: "Hold mise Python at 3.14 until ansible-core supports Python 3.15",
-      matchManagers: ["mise"],
-      matchPackageNames: ["python"],
-      allowedVersions: "<3.15",
+      description: 'Exclude apps with Recreate strategy and no health probes from automerge',
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        '/home-assistant/',
+        '/appdaemon/',
+        '/goofball222/unifi/',
+      ],
+      automerge: false,
     },
     {
-      description: "Automerge mise-managed tool minor/patch updates",
-      matchManagers: ["mise"],
-      matchUpdateTypes: ["minor", "patch"],
+      description: 'Exclude poweradmin from automerge - releases can require DB migrations; add the upstream pgsql update SQL to apps/powerdns/poweradmin-migrations/ in the same PR',
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        '/poweradmin/',
+      ],
+      automerge: false,
+    },
+    {
+      matchManagers: [
+        'github-actions',
+      ],
+      matchDatasources: [
+        'github-tags',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+        'digest',
+      ],
+      automerge: true,
+    },
+    {
+      description: 'Automerge github-releases minor/patch updates (CRDs, manifests)',
+      matchDatasources: [
+        'github-releases',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+      automerge: true,
+    },
+    {
+      description: 'Hold Helm at v3.x until v4 compatibility is verified',
+      matchPackageNames: [
+        'helm',
+        'helm/helm',
+        'aqua:helm/helm',
+      ],
+      allowedVersions: '<4',
+    },
+    {
+      description: 'Keep 1Password CLI pinned until Renovate can resolve its mise backend cleanly',
+      matchManagers: [
+        'mise',
+      ],
+      matchPackageNames: [
+        '1password/cli',
+        'op',
+      ],
+      enabled: false,
+    },
+    {
+      description: 'Wait for mise Python standalone artifacts',
+      matchManagers: [
+        'mise',
+      ],
+      matchPackageNames: [
+        'python',
+      ],
+      minimumReleaseAge: '3 days',
+    },
+    {
+      description: 'Hold mise Python at 3.14 until ansible-core supports Python 3.15',
+      matchManagers: [
+        'mise',
+      ],
+      matchPackageNames: [
+        'python',
+      ],
+      allowedVersions: '<3.15',
+    },
+    {
+      description: 'Automerge mise-managed tool minor/patch updates',
+      matchManagers: [
+        'mise',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
       automerge: true,
     },
   ],
   customManagers: [
     {
-      customType: "regex",
-      managerFilePatterns: ["/apps/system-upgrade/manifests/plan\\.ya?ml$/"],
-      matchStrings: ["version: (?<currentValue>v[\\d\\.\\+\\w-]+)"],
-      depNameTemplate: "k3s",
-      versioningTemplate: "semver-coerced",
-      datasourceTemplate: "custom.k3s",
+      customType: 'regex',
+      managerFilePatterns: [
+        '/apps/system-upgrade/manifests/plan\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'version: (?<currentValue>v[\\d\\.\\+\\w-]+)',
+      ],
+      depNameTemplate: 'k3s',
+      versioningTemplate: 'semver-coerced',
+      datasourceTemplate: 'custom.k3s',
     },
     {
-      customType: "regex",
-      description: ["Process the node kernel update smoke-test image"],
-      managerFilePatterns: ["/^hack/bootstrap/nodes/lib/config\\.sh$/"],
+      customType: 'regex',
+      description: [
+        'Process the node kernel update smoke-test image',
+      ],
+      managerFilePatterns: [
+        '/^hack/bootstrap/nodes/lib/config\\.sh$/',
+      ],
       matchStrings: [
         'NODE_KERNEL_UPDATE_SMOKE_IMAGE="(?<depName>[\\w./-]+):(?<currentValue>[^@"]+)@(?<currentDigest>sha256:[a-f0-9]{64})"',
       ],
-      versioningTemplate: "docker",
-      datasourceTemplate: "docker",
+      versioningTemplate: 'docker',
+      datasourceTemplate: 'docker',
     },
     {
-      customType: "regex",
-      managerFilePatterns: ["/apps/system-upgrade/manifests/controller\\.ya?ml$/"],
-      matchStrings: [
-        "SYSTEM_UPGRADE_JOB_KUBECTL_IMAGE: (?<depName>[\\w/-]+):(?<currentValue>v?\\d+\\.\\d+\\.\\d+)",
+      customType: 'regex',
+      managerFilePatterns: [
+        '/apps/system-upgrade/manifests/controller\\.ya?ml$/',
       ],
-      depNameTemplate: "{{depName}}",
-      versioningTemplate: "docker",
-      datasourceTemplate: "docker",
+      matchStrings: [
+        'SYSTEM_UPGRADE_JOB_KUBECTL_IMAGE: (?<depName>[\\w/-]+):(?<currentValue>v?\\d+\\.\\d+\\.\\d+)',
+      ],
+      depNameTemplate: '{{depName}}',
+      versioningTemplate: 'docker',
+      datasourceTemplate: 'docker',
     },
     {
-      customType: "regex",
-      description: ["Process Prom++ image tag and kube-prometheus-stack sha"],
-      managerFilePatterns: ["/^apps/monitoring/values\\.ya?ml$/"],
+      customType: 'regex',
+      description: [
+        'Process Prom++ image tag and kube-prometheus-stack sha',
+      ],
+      managerFilePatterns: [
+        '/^apps/monitoring/values\\.ya?ml$/',
+      ],
       matchStrings: [
         '(?<indentation>[ \\t]*)# renovate: datasource=docker depName=ghcr\\.io/deckhouse/prompp digest=(?<currentDigest>sha256:[a-f0-9]{64})\\n\\s+registry: ghcr\\.io\\n\\s+repository: deckhouse/prompp\\n\\s+tag: "(?<currentValue>[^"]+)"\\n\\s+sha: [a-f0-9]{64}',
       ],
-      depNameTemplate: "ghcr.io/deckhouse/prompp",
-      datasourceTemplate: "docker",
-      versioningTemplate: "docker",
+      depNameTemplate: 'ghcr.io/deckhouse/prompp',
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
       autoReplaceStringTemplate: '{{{indentation}}}# renovate: datasource=docker depName=ghcr.io/deckhouse/prompp digest={{#if newDigest}}{{{newDigest}}}{{else}}{{{currentDigest}}}{{/if}}\n{{{indentation}}}registry: ghcr.io\n{{{indentation}}}repository: deckhouse/prompp\n{{{indentation}}}tag: "{{{newValue}}}"\n{{{indentation}}}sha: {{#if newDigest}}{{replace "^sha256:" "" newDigest}}{{else}}{{replace "^sha256:" "" currentDigest}}{{/if}}',
     },
     {
-      customType: "regex",
-      description: ["Process MongoDB version"],
-      managerFilePatterns: ["/^apps/unifi/unifi-db/manifests/replicaset.yaml$/"],
-      matchStrings: ['version: "(?<currentValue>\\d+\\.\\d+\\.\\d+)"'],
-      datasourceTemplate: "docker",
-      packageNameTemplate: "docker.io/mongodb/mongodb-community-server",
-      extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-(ubi8|ubi9)$",
-      versioningTemplate: "semver",
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^apps/cnpg-system/kustomization\\.ya?ml$/"],
-      matchStrings: [
-        "https://github\\.com/cloudnative-pg/plugin-barman-cloud/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/",
+      customType: 'regex',
+      description: [
+        'Process MongoDB version',
       ],
-      datasourceTemplate: "github-releases",
-      packageNameTemplate: "cloudnative-pg/plugin-barman-cloud",
-      versioningTemplate: "semver",
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^apps/gateway/kustomization\\.ya?ml$/"],
-      matchStrings: [
-        "https://github\\.com/kubernetes-sigs/gateway-api/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/",
-      ],
-      datasourceTemplate: "github-releases",
-      packageNameTemplate: "kubernetes-sigs/gateway-api",
-      versioningTemplate: "semver",
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^apps/external-dns/kustomization\\.ya?ml$/"],
-      matchStrings: [
-        "https://raw\\.githubusercontent\\.com/kubernetes-sigs/external-dns/refs/tags/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/",
-      ],
-      datasourceTemplate: "github-releases",
-      packageNameTemplate: "kubernetes-sigs/external-dns",
-      versioningTemplate: "semver",
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^apps/system-upgrade/kustomization\\.ya?ml$/"],
-      matchStrings: [
-        "https://raw\\.githubusercontent\\.com/rancher/system-upgrade-controller/refs/tags/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/",
-      ],
-      datasourceTemplate: "github-releases",
-      packageNameTemplate: "rancher/system-upgrade-controller",
-      versioningTemplate: "semver",
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^apps/hivemq/manifests/platform\\.ya?ml$/"],
-      matchStrings: ["hivemq-file-rbac-extension-(?<currentValue>\\d+\\.\\d+\\.\\d+)\\.zip"],
-      datasourceTemplate: "github-releases",
-      packageNameTemplate: "hivemq/hivemq-file-rbac-extension",
-      versioningTemplate: "semver",
-    },
-    {
-      customType: "regex",
-      description: ["Process mise installer version in setup action and renovate constraints"],
       managerFilePatterns: [
-        "/^\\.github/actions/setup-mise/action\\.ya?ml$/",
-        "/^\\.github/renovate\\.json5$/",
+        '/^apps/unifi/unifi-db/manifests/replicaset.yaml$/',
       ],
       matchStrings: [
-        "# renovate: datasource=(?<datasource>[\\w-]+) depName=(?<depName>[\\w./-]+) extractVersion=(?<extractVersion>[^\\s]+)\\n\\s+default: ['\"](?<currentValue>[\\d.]+)['\"]",
-        "// renovate: datasource=(?<datasource>[\\w-]+) depName=(?<depName>[\\w./-]+) extractVersion=(?<extractVersion>[^\\s]+)\\n\\s+mise: ['\"](?<currentValue>[\\d.]+)['\"]",
+        'version: "(?<currentValue>\\d+\\.\\d+\\.\\d+)"',
       ],
-      versioningTemplate: "semver-coerced",
-      extractVersionTemplate: "{{{extractVersion}}}",
+      datasourceTemplate: 'docker',
+      packageNameTemplate: 'docker.io/mongodb/mongodb-community-server',
+      extractVersionTemplate: '^(?<version>\\d+\\.\\d+\\.\\d+)-(ubi8|ubi9)$',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^apps/cnpg-system/kustomization\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'https://github\\.com/cloudnative-pg/plugin-barman-cloud/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/',
+      ],
+      datasourceTemplate: 'github-releases',
+      packageNameTemplate: 'cloudnative-pg/plugin-barman-cloud',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^apps/gateway/kustomization\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'https://github\\.com/kubernetes-sigs/gateway-api/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/',
+      ],
+      datasourceTemplate: 'github-releases',
+      packageNameTemplate: 'kubernetes-sigs/gateway-api',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^apps/external-dns/kustomization\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'https://raw\\.githubusercontent\\.com/kubernetes-sigs/external-dns/refs/tags/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/',
+      ],
+      datasourceTemplate: 'github-releases',
+      packageNameTemplate: 'kubernetes-sigs/external-dns',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^apps/system-upgrade/kustomization\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'https://raw\\.githubusercontent\\.com/rancher/system-upgrade-controller/refs/tags/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/',
+      ],
+      datasourceTemplate: 'github-releases',
+      packageNameTemplate: 'rancher/system-upgrade-controller',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^apps/hivemq/manifests/platform\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'hivemq-file-rbac-extension-(?<currentValue>\\d+\\.\\d+\\.\\d+)\\.zip',
+      ],
+      datasourceTemplate: 'github-releases',
+      packageNameTemplate: 'hivemq/hivemq-file-rbac-extension',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      description: [
+        'Process mise installer version in setup action and renovate constraints',
+      ],
+      managerFilePatterns: [
+        '/^\\.github/actions/setup-mise/action\\.ya?ml$/',
+        '/^\\.github/renovate\\.json5$/',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>[\\w-]+) depName=(?<depName>[\\w./-]+) extractVersion=(?<extractVersion>[^\\s]+)\\n\\s+default: [\'"](?<currentValue>[\\d.]+)[\'"]',
+        '// renovate: datasource=(?<datasource>[\\w-]+) depName=(?<depName>[\\w./-]+) extractVersion=(?<extractVersion>[^\\s]+)\\n\\s+mise: [\'"](?<currentValue>[\\d.]+)[\'"]',
+      ],
+      versioningTemplate: 'semver-coerced',
+      extractVersionTemplate: '{{{extractVersion}}}',
     },
   ],
   customDatasources: {
     k3s: {
-      defaultRegistryUrlTemplate: "https://update.k3s.io/v1-release/channels",
+      defaultRegistryUrlTemplate: 'https://update.k3s.io/v1-release/channels',
       transformTemplates: [
         '{"releases":[{"version": $$.(data[id = \'stable\'].latest),"sourceUrl":"https://github.com/k3s-io/k3s","changelogUrl":$join(["https://github.com/k3s-io/k3s/releases/tag/",data[id = \'stable\'].latest])}],"sourceUrl": "https://github.com/k3s-io/k3s","homepage": "https://k3s.io/"}',
       ],
