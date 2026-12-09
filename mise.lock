@@ -391,26 +391,26 @@ version = "0.76.0"
 backend = "npm:oxfmt"
 
 [[tools.pipx]]
-version = "1.19.3"
+version = "1.19.4"
 backend = "aqua:pypa/pipx"
 
 [tools.pipx."platforms.linux-arm64"]
-checksum = "sha256:dab2d8942088008e3fc9e7d7b20a4618df210e6af1f8fe6d277d9177f65f8f1f"
+checksum = "sha256:174fa1f30fc00ded76940dcf86911843d349c8b5ecd2d8c126c73888b0837a7e"
 checksum_source = "mise-versions"
-url = "https://github.com/pypa/pipx/releases/download/1.19.3/pipx.pyz"
-url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/842113480"
+url = "https://github.com/pypa/pipx/releases/download/1.19.4/pipx.pyz"
+url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/853842845"
 
 [tools.pipx."platforms.linux-x64"]
-checksum = "sha256:dab2d8942088008e3fc9e7d7b20a4618df210e6af1f8fe6d277d9177f65f8f1f"
+checksum = "sha256:174fa1f30fc00ded76940dcf86911843d349c8b5ecd2d8c126c73888b0837a7e"
 checksum_source = "mise-versions"
-url = "https://github.com/pypa/pipx/releases/download/1.19.3/pipx.pyz"
-url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/842113480"
+url = "https://github.com/pypa/pipx/releases/download/1.19.4/pipx.pyz"
+url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/853842845"
 
 [tools.pipx."platforms.macos-arm64"]
-checksum = "sha256:dab2d8942088008e3fc9e7d7b20a4618df210e6af1f8fe6d277d9177f65f8f1f"
+checksum = "sha256:174fa1f30fc00ded76940dcf86911843d349c8b5ecd2d8c126c73888b0837a7e"
 checksum_source = "mise-versions"
-url = "https://github.com/pypa/pipx/releases/download/1.19.3/pipx.pyz"
-url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/842113480"
+url = "https://github.com/pypa/pipx/releases/download/1.19.4/pipx.pyz"
+url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/853842845"
 
 [[tools."pipx:ansible-lint"]]
 version = "26.11.1"
