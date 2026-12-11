@@ -112,26 +112,26 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567001"
 provenance = "github-attestations"
 
 [[tools."github:cloudnative-pg/cloudnative-pg"]]
-version = "1.30.2"
+version = "1.31.0"
 backend = "github:cloudnative-pg/cloudnative-pg"
 
 [tools."github:cloudnative-pg/cloudnative-pg"."platforms.linux-arm64"]
-checksum = "sha256:2882241ec1e2ba8ed32a7a3735de278adb34349b570729b8bb867eedc1f57e64"
+checksum = "sha256:c84e4dfe7b2b36a6444920ab6d7c14a6da96ebd3c274c92593bbb5dcdab68f49"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/758814502"
+url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/860083595"
 
 [tools."github:cloudnative-pg/cloudnative-pg"."platforms.linux-x64"]
-checksum = "sha256:a926584a2506f2beff624af03d22eb742d6227e259e364e603ea2f88a791a507"
+checksum = "sha256:b2da505c3d06dc0bf6149fa69bc20aca96ec4ad2c6a8c53bbc7c0ba110ce3fe3"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/758814501"
+url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/860083591"
 
 [tools."github:cloudnative-pg/cloudnative-pg"."platforms.macos-arm64"]
-checksum = "sha256:0861f0176fef5985765c72c5afd25928b335c6aebd3b8b4afce6fb44f2b2fe16"
+checksum = "sha256:c8ba9908f561d67ae8ff7eba541fcdf513282154ceefb3439f62356f67955440"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/758814500"
+url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/860083601"
 
 [[tools."github:sholdee/drydock"]]
 version = "0.4.5"
