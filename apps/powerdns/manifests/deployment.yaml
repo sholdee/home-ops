@@ -69,7 +69,7 @@ spec:
               mountPath: /config
       containers:
         - name: pdns
-          image: powerdns/pdns-auth-50:5.0.10@sha256:cdfeac364469d41adc908e20c605a544e97ed9bf1401735705671fc9456a29c7
+          image: powerdns/pdns-auth-50:5.0.11@sha256:5571317542ae58b9694db14b513eb738b810a99840b402c96cef375ea0e7eae9
           command: ["pdns_server"]
           args: ["--config-dir=/config"]
           ports:
