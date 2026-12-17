@@ -102,7 +102,7 @@ spec:
           enabled: true
           enableAlpn: true
     repoURL: https://helm.cilium.io/
-    targetRevision: 1.20.5
+    targetRevision: 1.20.6
   syncPolicy:
     automated:
       prune: true
