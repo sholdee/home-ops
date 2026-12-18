@@ -54,6 +54,7 @@ jobs:
               - 'mise.lock'
             renovate:
               - '.github/renovate.json5'
+              - '.github/workflows/ci.yaml'
 
   validation:
     uses: ./.github/workflows/validation.yml
@@ -98,7 +99,7 @@ jobs:
           docker run --rm \
             --volume "${PWD}:/repo" \
             --workdir /repo \
-            renovate/renovate:43.207.4@sha256:087bab575172b1926bbc57124d988015d899b0a82d45028514377b10a392f69d \
+            renovate/renovate:45.39.1@sha256:5e7453bef0817962fcd2043a2f7a898bd21c182974b1f079708df7b01ad69141 \
             renovate-config-validator .github/renovate.json5
 
   drydock-gitops:
