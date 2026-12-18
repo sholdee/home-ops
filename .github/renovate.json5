@@ -2,7 +2,9 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["config:recommended", "docker:enableMajor", ":semanticCommits"],
   platformAutomerge: true,
-  dependencyDashboardTitle: "Dependency Dashboard :robot:",
+  dependencyDashboard: {
+    title: "Dependency Dashboard :robot:",
+  },
   postUpgradeTasks: {
     commands: ["mise lock --yes"],
     fileFilters: ["mise.lock"],
@@ -56,10 +58,12 @@
       matchPackageNames: ["/postgresql/"],
     },
     {
+      description: "Update the Renovate bot image and the CI config validator together",
       matchDatasources: ["docker"],
       schedule: ["before 2am"],
       minimumReleaseAge: "1 day",
       matchPackageNames: ["/^renovate\/renovate$/"],
+      groupName: "renovate",
     },
     {
       description: "Automerge all docker/helm minor/patch/digest updates",
@@ -239,6 +243,16 @@
       datasourceTemplate: "github-releases",
       packageNameTemplate: "hivemq/hivemq-file-rbac-extension",
       versioningTemplate: "semver",
+    },
+    {
+      customType: "regex",
+      description: ["Process the Renovate config validator image in CI"],
+      managerFilePatterns: ["/^\\.github/workflows/ci\\.ya?ml$/"],
+      matchStrings: [
+        "(?<depName>renovate/renovate):(?<currentValue>[\\w.-]+)@(?<currentDigest>sha256:[a-f0-9]{64})",
+      ],
+      datasourceTemplate: "docker",
+      versioningTemplate: "docker",
     },
     {
       customType: "regex",
