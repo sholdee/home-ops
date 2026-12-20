@@ -1,6 +1,6 @@
 [tools]
 # Core validation and command UX.
-just = "1.59.0"
+just = "1.60.0"
 lefthook = "2.3.3"
 oxfmt = "0.76.0"
 shellcheck = "0.12.0"
