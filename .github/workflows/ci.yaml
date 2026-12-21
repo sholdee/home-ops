@@ -99,7 +99,7 @@ jobs:
           docker run --rm \
             --volume "${PWD}:/repo" \
             --workdir /repo \
-            renovate/renovate:45.43.2@sha256:d07df53b6057cd53919e23d1c20938dd7d0fd35a2c557b9550ea73fafbe00346 \
+            renovate/renovate:45.44.0@sha256:6bc7bcac5334357e4d152e90f49ea88e0a06ae93717a800a4a133693f6de7586 \
             renovate-config-validator .github/renovate.json5
 
   drydock-gitops:
