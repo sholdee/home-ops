@@ -14,11 +14,11 @@ prometheus:
   prometheusSpec:
     replicas: 2
     image:
-      # renovate: datasource=docker depName=ghcr.io/deckhouse/prompp digest=sha256:29c0bac4f77bc65802ccf78821d14ca8030d5bfbaf0e36d6b27c19dd49048e7a
+      # renovate: datasource=docker depName=ghcr.io/deckhouse/prompp digest=sha256:67ae07d9df456f9d7653eceda0325a9b460eff704f6a2e8c2115b324142a928f
       registry: ghcr.io
       repository: deckhouse/prompp
-      tag: "0.8.21"
-      sha: 29c0bac4f77bc65802ccf78821d14ca8030d5bfbaf0e36d6b27c19dd49048e7a
+      tag: "0.8.22"
+      sha: 67ae07d9df456f9d7653eceda0325a9b460eff704f6a2e8c2115b324142a928f
       pullPolicy: IfNotPresent
     # Keep < 3.11.0: at >= 3.11.0 prometheus-operator writes storage.tsdb.retention into
     # the config file, but prompp 0.8.0's parser has no such field (err: "field retention
