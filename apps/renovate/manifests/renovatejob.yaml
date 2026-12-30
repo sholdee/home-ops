@@ -46,7 +46,7 @@ spec:
       value: "true"
   provider:
     name: github
-  image: renovate/renovate:45.56.2@sha256:60480bd7ef0919c07d031180ff98427daf108d2596f5fa15c91bd3bdc44e6f97
+  image: renovate/renovate:45.57.0@sha256:bd340e80c21aa82141ee3d6c5514ab161cb373caa92e38dde32cf4268a26a392
   # Keep Renovate pods off the control-plane nodes. Their disk writes at the start
   # of each hour slow etcd. Two pods at a time fit the memory of the two workers.
   affinity:
